@@ -12,5 +12,9 @@
     "ci",
     "runners",
     "cost"
-  ]
+  ],
+  "documentationUrl": "https://discountrunners.io/docs",
+  "supportUrl": "https://discountrunners.io/support",
+  "privacyPolicyUrl": "https://discountrunners.io/privacy",
+  "termsOfServiceUrl": "https://discountrunners.io/terms"
 }
