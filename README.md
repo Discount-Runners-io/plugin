@@ -50,7 +50,7 @@ own DiscountRunners.io account from the plugin's page.
 | Skill | What it does |
 |---|---|
 | **analyze-my-ci** | Summarizes the last 7 days (or as many as you ask) of a repository's or the whole account's runs: success rate, minutes, spend and savings, and the slowest and most often failing jobs. |
-| **optimize-my-ci** | Moves one repository's jobs onto DiscountRunners.io, right-sizes them, finds where workflows could run in parallel, and can test a warm pool. |
+| **optimize-my-ci** | Moves one repository's jobs onto DiscountRunners.io, right-sizes them, finds where workflows could run in parallel or waste time, and can test a warm pool. |
 | **optimize-all-my-runners** | Ranks the savings across every repository on the account and applies them one pull request at a time. |
 | **diagnose-a-job** | Explains why a run was slow or a job waited, failed over or failed, with the run's jobs and steps on one timeline and the failed step's log. |
 | **bake-a-runner-image** | Writes an image recipe for the packages jobs install on every run, points the jobs at it and opens the pull request. |

@@ -1,6 +1,6 @@
 ---
 name: optimize-my-ci
-description: "Move one repository's GitHub Actions jobs onto DiscountRunners.io, right-size them, find where its workflows could run in parallel and optionally test a warm pool. Use when the user asks to optimize, speed up or cut the cost of this repository's CI or runners."
+description: "Move one repository's GitHub Actions jobs onto DiscountRunners.io, right-size them, find where its workflows could run in parallel or waste time, and optionally test a warm pool. Use when the user asks to optimize, speed up or cut the cost of this repository's CI or runners."
 ---
 
 # Optimize this repository's CI
@@ -66,16 +66,49 @@ or grant the right. Never guess a variable's value.
   workflow that spends the most time. Check every suggestion against the workflow file: it is
   read from timings, so it can't see a job's outputs, artifacts or existing matrix.
 
+### Check the workflow itself
+
+Read each workflow for time it spends on work it doesn't need. Suggest only what the file
+shows, and only changes that keep the job's result the same:
+
+- **Superseded runs.** A `concurrency:` group keyed on the workflow and ref with
+  `cancel-in-progress: true` stops a branch's older run when a new push lands. Keep runs on the
+  default branch and release tags uncancelled.
+- **Runs nobody needs.** `paths:` or `paths-ignore:` filters skip a workflow when only docs or
+  unrelated folders change. A required check needs a job that still reports, so check branch
+  protection before filtering one.
+- **No time limit.** A job without `timeout-minutes` can hang for six hours. Suggest about three
+  times its p95 run time from `workflow_profile`.
+- **Heavy checkouts.** `fetch-depth: 0` only for jobs that read history (versioning, changelogs,
+  diffs against a base). Otherwise the default depth, `filter: blob:none` for history without
+  file contents, or `sparse-checkout` for a job that reads one folder of a large repository.
+- **Freeing disk space.** Steps or actions that delete preinstalled tools to make room are not
+  needed on our runners and only cost time. Pick a class with a larger disk if a job truly needs
+  one.
+- **Dependency caching.** The `setup-*` actions' `cache:` option (npm, pnpm, yarn, pip, poetry,
+  gradle, maven, go) and `npm ci` over `npm install`. On our runners these caches are stored in
+  the runner's own region with no change to the workflow.
+- **Compiler caches.** C, C++ and Rust builds that rebuild everything each run can keep `ccache`
+  or `sccache` in `actions/cache`.
+- **Docker builds.** `cache-from`/`cache-to: type=gha`, or a `/docker=<key>` suffix on the
+  class label to keep Docker's own disk between runs. The `cache-docker-builds` skill covers both.
+
+Our runners already check out with parallel workers, skip needless apt indexes and fsync calls,
+and have a swap file, so don't add actions that only do those. Suggest a third-party action only
+for something the workflow can't do on its own, only if it is maintained, and pinned to a full
+commit SHA.
+
 ## 4. Propose, then wait
 
 Show one table: job, runner now, proposed runner, monthly cost now and after (ours and
 GitHub-hosted), and the reason. Downsizes on fewer than 10 runs, and any upsize, are guesses:
 say so. List parallelization ideas apart from it, each with the time it saves and the runner
-minutes it adds, because faster here costs more minutes. Do not edit anything until the user agrees. They may accept only some rows.
+minutes it adds, because faster here costs more minutes. List workflow checklist findings
+last, each with the line it changes and why. Do not edit anything until the user agrees. They may accept only some rows.
 
 ## 5. Make the change with the user's rights
 
-- Work on a new branch. Edit only the `runs-on` lines and parallelization changes you agreed,
+- Work on a new branch. Edit only the `runs-on` lines, parallelization changes and checklist fixes you agreed,
   keeping the file's own formatting. A matrix shard needs the step itself to run its share,
   for example a test runner's shard option; if the tool has none, say so rather than invent one.
 - Before saving each edited line, call `check_rewrite(old, new)`. If it isn't `ok`, fix the
