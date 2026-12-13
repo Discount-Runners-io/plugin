@@ -38,6 +38,13 @@ then available as `/discountrunners:<skill>`, for example `/discountrunners:anal
 To get new skills as they ship, turn on auto-update for the `discountrunners` marketplace under
 `/plugin` → Marketplaces.
 
+### Team and Enterprise organizations
+
+Members can only connect a server the organization has enabled. Before members install the
+plugin, an owner adds the server once under Organization settings → Connectors → Add custom
+connector, with the URL `https://mcp.discountrunners.io/mcp`. Each member then connects their
+own DiscountRunners.io account from the plugin's page.
+
 ## Skills
 
 | Skill | What it does |
