@@ -20,6 +20,8 @@ the user and carry on with their request.
 
 - Call `account_status` to get the balance, caps and existing warm pools. Signing in works as in
   `optimize-my-ci`.
+- Call `get_setup_guide` once. When it answers `account_setup: true`, every repository you change
+  follows its guide, as `optimize-my-ci` describes.
 - Call `list_repositories(days=30)`. For each repository it gives the jobs, minutes and spend
   here, plus `job_names_elsewhere`: workflow jobs still running on another provider.
 - Call `recommend(repository)` for every repository with jobs here or jobs elsewhere. For a
