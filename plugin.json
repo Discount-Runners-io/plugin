@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "discountrunners",
+  "version": "0.5.5",
+  "description": "Move GitHub Actions jobs to DiscountRunners.io, right-size them, find where workflows could run in parallel, diagnose slow or failed runs and summarize recent activity, bake repository images for packages jobs install every run and cache Docker builds, using your own GitHub rights.",
+  "author": {
+    "name": "DiscountRunners.io",
+    "email": "support@discountrunners.io",
+    "url": "https://discountrunners.io"
+  },
+  "homepage": "https://discountrunners.io",
+  "repository": "https://github.com/Discount-Runners-io/plugin",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "github-actions",
+    "actions",
+    "ci",
+    "ci-cd",
+    "workflows",
+    "runners",
+    "self-hosted-runners",
+    "build-minutes",
+    "devops",
+    "cost"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DiscountRunners.io",
+        "shortDescription": "GitHub Actions runners and CI",
+        "longDescription": "DiscountRunners.io runs GitHub Actions jobs on fresh one-job virtual machines. Connect your DiscountRunners.io account to ask about your GitHub Actions workflows in plain language.\n\n- See which repositories and jobs run on our runners and which still run elsewhere.\n- Find the right runner size for each job from its CPU and memory use.\n- Explain why a run was slow or failed, with the failed step's log.\n- Find jobs that could run in parallel to shorten a workflow.\n- Summarize the last days of runs: success rate, minutes and the slowest jobs.\n- Manage warm pools, monitors and account settings, with your confirmation for changes.\n\nWorkflow and pull request changes are made with your own GitHub access; the plugin never writes to GitHub itself. You need a DiscountRunners.io account, which starts by installing our GitHub App on the account that owns your repositories. Payments and top-ups are made on discountrunners.io, not in chat.",
+        "developerName": "DiscountRunners.io",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Analyze GitHub Actions runs",
+          "Diagnose failed jobs",
+          "Right-size runners",
+          "Plan parallel jobs"
+        ],
+        "websiteURL": "https://discountrunners.io",
+        "supportURL": "https://discountrunners.io/support",
+        "privacyPolicyURL": "https://discountrunners.io/privacy",
+        "termsOfServiceURL": "https://discountrunners.io/terms",
+        "defaultPrompt": [
+          "Summarize my GitHub Actions runs from the last week.",
+          "Why did my latest CI run fail?",
+          "Which of my jobs could run on a smaller runner?"
+        ],
+        "brandColor": "#5b4fd6",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List repositories and where their jobs run",
+              "prompt": "Which of my repositories still run jobs on GitHub-hosted runners?",
+              "tools_triggered": "list_repositories",
+              "expected_behavior": "Lists the test account's repositories with their jobs, minutes and spend on DiscountRunners.io and how many workflow jobs still run elsewhere."
+            },
+            {
+              "description": "Explain a failed run",
+              "prompt": "Why did the latest run of the CI workflow in the sample repository fail?",
+              "tools_triggered": "list_runs, diagnose_run",
+              "expected_behavior": "Finds the latest run, names the failed job and step, and quotes the log lines around the first error."
+            },
+            {
+              "description": "Summarize recent activity",
+              "prompt": "Summarize my GitHub Actions activity for the last 7 days.",
+              "tools_triggered": "analyze",
+              "expected_behavior": "Reports success rate, runner minutes and the slowest and most often failing jobs for the last 7 days."
+            },
+            {
+              "description": "Pick a runner for a job",
+              "prompt": "Which DiscountRunners.io runner matches a job that uses runs-on: ubuntu-latest?",
+              "tools_triggered": "map_labels",
+              "expected_behavior": "Names the runner label for ubuntu-latest and its size, and says which line of the workflow to change."
+            },
+            {
+              "description": "Find parallel work",
+              "prompt": "Which jobs in the sample repository's CI workflow could run in parallel?",
+              "tools_triggered": "plan_parallel",
+              "expected_behavior": "Lists up to four changes to the workflow's critical path, each with the time it would save, from recent successful runs."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Payments are not available in chat",
+              "prompt": "Add $50 of credit to my DiscountRunners.io account."
+            },
+            {
+              "description": "Storage deletion is off unless an admin turns it on",
+              "prompt": "Delete every cache and sticky disk in my account."
+            },
+            {
+              "description": "No access to other accounts",
+              "prompt": "Show me the jobs of an organization I am not a member of."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing. People sign in to an existing DiscountRunners.io account; credit is bought on discountrunners.io."
+      },
+      "publication": {
+        "release_notes": "First release: GitHub Actions run analysis, failure diagnosis, runner sizing and parallel-job planning on DiscountRunners.io."
+      }
+    }
+  }
+}
