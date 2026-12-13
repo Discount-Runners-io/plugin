@@ -33,6 +33,11 @@ the user and carry on with their request.
   dashboard's Add repository page and stop. An organization installs
   https://github.com/apps/discountrunners/installations/new; a personal GitHub account installs
   https://github.com/apps/discountrunners-personal-org/installations/new.
+- Call `get_setup_guide`. When it answers `account_setup: true`, the account has its own setup,
+  and its `guide` says how this account's jobs should choose a runner. Follow that guide for
+  every job you move, in place of the label moves in steps 3 to 5, and keep this skill's rules
+  on rights, proposing before editing, and one pull request. Right-sizing still uses
+  `recommend` and `quote`.
 
 ## 2. Collect what the jobs ask for
 
