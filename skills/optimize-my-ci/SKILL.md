@@ -30,7 +30,9 @@ the user and carry on with their request.
 - Changing warm pools or monitors needs the connection to allow changes. If a write tool says
   the connection is read-only, ask the user to reconnect and tick "allow changes".
 - If the repository isn't in `list_repositories`, it isn't installed yet. Send the user to the
-  dashboard's Add repository page and stop.
+  dashboard's Add repository page and stop. An organization installs
+  https://github.com/apps/discountrunners/installations/new; a personal GitHub account installs
+  https://github.com/apps/discountrunners-personal-org/installations/new.
 
 ## 2. Collect what the jobs ask for
 

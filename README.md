@@ -27,6 +27,19 @@ rights.
 
 ## Install
 
+The plugin works on a DiscountRunners.io account, which you start by installing one of our two
+GitHub Apps on the account that owns your repositories:
+
+- **An organization:** install [DiscountRunners](https://github.com/apps/discountrunners/installations/new).
+  Only an owner of the organization can install it.
+- **Your personal GitHub account:** install
+  [DiscountRunners for personal accounts](https://github.com/apps/discountrunners-personal-org/installations/new).
+  A personal account has no runner groups, so this App asks for repository administration to
+  register each job's runner to its repository.
+
+On GitHub, pick the account, choose the repositories that may use our runners, and select
+**Install**. Then add the plugin:
+
 ```
 /plugin marketplace add Discount-Runners-io/plugin
 /plugin install discountrunners@discountrunners
@@ -72,8 +85,8 @@ connection at any time under Settings → App connections.
 
 ## What goes where
 
-The MCP server at `https://mcp.discountrunners.io/mcp` reads the Actions history our GitHub App
-imports for your account. Every workflow, variable and pull request change is made with your
+The MCP server at `https://mcp.discountrunners.io/mcp` reads the Actions history our GitHub Apps
+import for your account. Every workflow, variable and pull request change is made with your
 own GitHub rights, and the skills ask you before using a right you haven't granted.
 
 Only `runs-on` values, labels, and variable names and values go from your machine to our
