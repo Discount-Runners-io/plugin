@@ -28,7 +28,8 @@ rights.
 ## Install
 
 The plugin works on a DiscountRunners.io account, which you start by installing one of our two
-GitHub Apps on the account that owns your repositories:
+GitHub Apps on the account that owns your repositories. Organizations and personal GitHub
+accounts are both supported:
 
 - **An organization:** install [DiscountRunners](https://github.com/apps/discountrunners/installations/new).
   Only an owner of the organization can install it.

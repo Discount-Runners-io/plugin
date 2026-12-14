@@ -25,12 +25,13 @@ the user and carry on with their request.
 
 - Work out `owner/name` from `git remote get-url origin`, or ask the user.
 - Call `account_status`. If the server asks for sign-in, tell the user a browser window will
-  open to connect their DiscountRunners.io account. Only the account itself or an organization
-  admin can connect.
+  open to connect their DiscountRunners.io account. Only the account itself (for a personal
+  GitHub account) or an organization admin can connect.
 - Changing warm pools or monitors needs the connection to allow changes. If a write tool says
   the connection is read-only, ask the user to reconnect and tick "allow changes".
 - If the repository isn't in `list_repositories`, it isn't installed yet. Send the user to the
-  dashboard's Add repository page and stop. An organization installs
+  dashboard's Add repository page and stop. Repositories owned by an organization and by a
+  personal GitHub account are both supported. An organization installs
   https://github.com/apps/discountrunners/installations/new; a personal GitHub account installs
   https://github.com/apps/discountrunners-personal-org/installations/new.
 - Call `get_setup_guide`. When it answers `account_setup: true`, the account has its own setup,
