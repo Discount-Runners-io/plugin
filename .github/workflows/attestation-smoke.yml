@@ -1,0 +1,58 @@
+# Proves that GitHub artifact attestations can be made and verified on DiscountRunners.io runners.
+# Attestations need a public repository below GitHub Enterprise Cloud, which is why this runs here.
+name: attestation-smoke
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/attestation-smoke.yml]
+  pull_request:
+    paths: [.github/workflows/attestation-smoke.yml]
+permissions:
+  contents: read
+jobs:
+  attest:
+    # A fork's pull request never runs on our runners.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: attest (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        label:
+          - discountRunners-2vcpu
+          - discountRunners-2vcpu-lite
+          - discountRunners-2vcpu-arm
+          - discountRunners-2vcpu-arm-lite
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      LABEL: ${{ matrix.label }}
+    steps:
+      - name: Build an artifact
+        run: |
+          mkdir -p out
+          printf 'attestation-smoke %s run %s attempt %s on %s\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$LABEL" > out/artifact.txt
+          sha256sum out/artifact.txt
+      - name: Attest its provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/artifact.txt
+      - name: Verify the attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify out/artifact.txt --repo "$GITHUB_REPOSITORY"
+      - name: A changed artifact fails verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo tampered >> out/artifact.txt
+          if gh attestation verify out/artifact.txt --repo "$GITHUB_REPOSITORY"; then
+            echo "::error::a changed artifact verified"; exit 1
+          fi
